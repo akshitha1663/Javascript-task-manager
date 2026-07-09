@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client-Side To-Do List</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Vanilla JavaScript</p>
+          <h1>To-Do List</h1>
+        </div>
+        <p class="subtitle">Stay organized with a fast, local-first task manager.</p>
+      </header>
+
+      <main class="app-main">
+        <section class="panel composer" aria-labelledby="task-form-title">
+          <h2 id="task-form-title">Add a task</h2>
+          <form id="task-form" class="task-form" novalidate>
+            <div class="input-group full-width">
+              <label for="task-title">Task</label>
+              <input id="task-title" name="title" type="text" maxlength="120" placeholder="What needs to be done?" required aria-required="true" />
+            </div>
+
+            <div class="input-row">
+              <div class="input-group">
+                <label for="task-due-date">Due date</label>
+                <input id="task-due-date" name="dueDate" type="date" />
+              </div>
+
+              <div class="input-group">
+                <label for="task-priority">Priority</label>
+                <select id="task-priority" name="priority">
+                  <option value="Low">Low</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="High">High</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Add Task</button>
+              <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel controls" aria-label="Task controls">
+          <div class="search-box">
+            <label class="sr-only" for="search-input">Search tasks</label>
+            <input id="search-input" type="search" placeholder="Search tasks" />
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter tasks">
+            <button class="filter-btn active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="active">Active</button>
+            <button class="filter-btn" type="button" data-filter="completed">Completed</button>
+          </div>
+
+          <div class="toolbar">
+            <label class="sort-label" for="sort-select">Sort by</label>
+            <select id="sort-select">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="alphabetical">Alphabetical</option>
+              <option value="priority">Priority</option>
+            </select>
+            <button id="clear-completed" class="btn btn-secondary" type="button">Clear Completed</button>
+          </div>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="task-list-title">
+          <div class="list-header">
+            <h2 id="task-list-title">Your tasks</h2>
+            <p id="task-counter" class="task-counter">0 items left</p>
+          </div>
+          <ul id="task-list" class="task-list" role="list"></ul>
+          <div id="empty-state" class="empty-state" hidden></div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>Tip: Use Enter to add, Escape to cancel editing, and Delete to remove the selected task.</p>
+      </footer>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
